@@ -15,7 +15,7 @@ Sequence of events at startup:
     * Missing date? Use file's ctime
     * Rewrite the file with all the corrections, and if the ID was assigned, add it to the database
 
-For images the process is simpler; the id is the file's content hash (SHA-1? md5?
+For images the process is simpler; the id is the file's content hash (SHA-1? md5? whichever is faster)
 
 1. If the file is already in the database and the mtime matches, skip it
 2. If the file is not yet in the database, scan it and add/update it in the database 
