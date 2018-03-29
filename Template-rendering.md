@@ -1,3 +1,5 @@
+All templates are given a category object at render time. The entry template is also given an entry object.
+
 ## Category object
 
 * Pathname
@@ -24,11 +26,13 @@
 
 Within the system's template directory, a directory structure maps to the site categories. The following templates are expected for general operation:
 
-* `index.html` - provides the category's normal rendering
-* `entry.html` - provides an individual entry's normal rendering
+* `index.html` - provides the category's normal rendering (NOTE: the request-routing system should redirect requests for the index template back to the category URL itself)
+* `entry.html` - provides an individual entry's normal rendering (NOTE: the request-routing system probably shouldn't allow this to be requested at the category level)
 * `meta.json` - provides metadata for the category itself (this is never rendered, it is just injected into the category's `meta` property if it exists)
 
 Other templates that I'd expect to be provided (but which aren't strictly necessary unless you opt to reference them in your other templates or whatever):
 
 * `feed.xml` - a syndication feed in whatever format you prefer (you prefer Atom BTW)
 * `sitemap.html` - renders a site map with whatever sort of detail you feel like providing at that level
+
+Other templates can exist with .html, .xml, or .json extensions; the actual extension simply tells the request router what MIME type to return it as.
