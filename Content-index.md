@@ -1,19 +1,26 @@
 ## Database contents
 
-The database *only* exists for indexing purposes
+The database *only* exists for indexing purposes; all actual entry data is retrieved from the source file at entry-load time (except otherwise specified)
 
 * Entries
     * ID (integer)
-    * Category (path, indexed - can do exact match or `category == "path" or category LIKE "path/%"` for recursion)
+    * Category (path as string - can do exact match or `category == "path" or category LIKE "path/%"` for recursion)
+        * this will be inefficient for large sites; see FUTURE section
+        * but then again the size of the category data is still pretty tiny compared to the rest of the content it's serving up so mayyyyybe I don't care?
     * Status (published, draft)
     * Type (entry, page)
     * Publish Date
+    * slug text (precomputed to make entry retrieval/redirection simpler/faster)
 * Images
     * path
     * md5
     * mtime
 
-TODO: tags?
+### Future
+
+* Tags: simple `<id,tag>` tuple, with a foreign key relation into the entries or something
+* Category: can simply store the known pathnames (indexed) and then do `path == "path" or path LIKE "path/%"` to get a list of category IDs to search for in a `UNION` or whatever
+* These will need some periodic garbage collection (simply delete anything where there's no entries that match it)
 
 ## Content ingestion
 
