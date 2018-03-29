@@ -2,3 +2,4 @@
 * [[Content index]]
 * [[URL schemata]]
 * [[Template rendering]]
+* [[Entry format]]
