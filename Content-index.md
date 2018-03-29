@@ -51,5 +51,8 @@ Questions:
 * Do we want to do automatic Last-Updated? If so, should it always map to the file's mtime, or can we override it?
 > It feels like if there's a Last-Updated header it should use that, otherwise it should use the mtime. Don't rewrite file content based on this, as it's unnecessary and also leads to bad dependency loops with active file editors
 
+* Do we really want to rewrite a file for a missing Date, or just default to the ctime?
+> ctime can't really be trusted in a git deployment context; if we don't fix the date at publication time, then any modifications to the file will cause a redeployment to absorb the mtime as the date. Thus, rewriting the file with the guess at Date follows the principle of least surprise
+
 * For image files do we track renditions beyond seeing if they exist on the filesystem?
 > Probably not.
