@@ -1,8 +1,7 @@
 ## Category object
 
 * Pathname
-* Metadata object (provided using the `meta.json` file in the template directory)
-    * The _meta file should just be a key-value store, useful for things like category name, additional HTML to inject into the template, etc.
+* Metadata object (provided using the `meta.json` file in the template directory; should be lazy-loaded)
 * Request entries based on:
     * count
     * date range
@@ -27,7 +26,7 @@ Within the system's template directory, a directory structure maps to the site c
 
 * `index.html` - provides the category's normal rendering
 * `entry.html` - provides an individual entry's normal rendering
-* `meta.json` - provides metadata for the category itself (this is never rendered)
+* `meta.json` - provides metadata for the category itself (this is never rendered, it is just injected into the category's `meta` property if it exists)
 
 Other templates that I'd expect to be provided (but which aren't strictly necessary unless you opt to reference them in your other templates or whatever):
 
