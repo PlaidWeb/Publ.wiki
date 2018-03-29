@@ -11,6 +11,8 @@ The database *only* exists for indexing purposes; all actual entry data is retri
     * Type (entry, page)
     * Publish Date
     * slug text (precomputed to make entry retrieval/redirection simpler/faster)
+* Legacy URL paths
+    * Points to new canon URL path (so dangling ones stay around and just 404, I guess)
 * Images
     * path
     * md5
@@ -34,6 +36,8 @@ Every time we scan the change queue:
         * If the file has no ID or is missing any other vital header (e.g. date), save it for the fixup queue
     * Is it an image?
         * If it's not in the image database or the mtime mismatches, update the md5 hash and mtime
+    * Is it a URL mapping file?
+        * just update the legacy URL table from here, then
 2. Run through the fixup queue:
     * Missing ID? Assign one
     * Missing date? Use file's ctime
