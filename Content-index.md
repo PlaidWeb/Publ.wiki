@@ -11,6 +11,7 @@ The database *only* exists for indexing purposes; all actual entry data is retri
     * Type (entry, page)
     * Publish Date
     * slug text (precomputed to make entry retrieval/redirection simpler/faster)
+    * Redirect-To header (same)
 * Legacy URL paths
     * Points to new canon URL path (so dangling ones stay around and just 404, I guess)
 * Images
