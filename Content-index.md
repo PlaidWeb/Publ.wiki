@@ -2,7 +2,7 @@
 
 The database *only* exists for indexing purposes; all actual entry data is retrieved from the source file at entry-load time (except otherwise specified)
 
-* Entries
+* Entry
     * ID (integer)
     * Category (path as string - can do exact match or `category == "path" or category LIKE "path/%"` for recursion)
         * this will be inefficient for large sites; see FUTURE section
@@ -14,7 +14,7 @@ The database *only* exists for indexing purposes; all actual entry data is retri
     * Redirect-To header (same)
 * Legacy URL paths
     * Points to new canon URL path (so dangling ones stay around and just 404, I guess)
-* Images
+* Image
     * path
     * md5
     * mtime
