@@ -15,13 +15,16 @@ Sequence of events at startup:
     * Missing date? Use file's ctime
     * Rewrite the file with all the corrections, and if the ID was assigned, add it to the database
 
-For images the process is simpler; the id is the file's content hash (SHA-1? md5? whichever is faster)
+For images the process is simpler; the id is just the file's path
 
 1. If the file is already in the database and the mtime matches, skip it
-2. If the file is not yet in the database, scan it and add/update it in the database 
-3. Files that were in the database but weren't scanned get deleted (or marked Gone)
+2. If the file is not yet in the database or the mtime doesn't match, scan the file and store its md5
+3. Files that were in the database but weren't scanned get deleted or whatever (doesn't really matter)
 
 Questions:
 
 * Do we want to do automatic Last-Updated? If so, should it always map to the file's mtime, or can we override it?
 > It feels like if there's a Last-Updated header it should use that, otherwise it should use the mtime. Don't rewrite file content based on this, as it's unnecessary and also leads to bad dependency loops with active file editors
+
+* For image files do we track renditions beyond seeing if they exist on the filesystem?
+> Probably not.
