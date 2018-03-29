@@ -1,3 +1,3 @@
 Welcome to the Publ wiki!
 
-[[Design]]
+[[Content index]]
