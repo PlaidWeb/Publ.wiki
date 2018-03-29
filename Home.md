@@ -1,3 +1,3 @@
 ## Design
-[[Content index]]
-[[URL schemata]]
+* [[Content index]]
+* [[URL schemata]]
