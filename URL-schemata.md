@@ -19,13 +19,3 @@ In all cases:
 * `before=N`: only show entries before entry id N
 * `start=N`: only show entries >= entry id N
 * `date=YYYY[MM[DD]]` or `date=YYYY_WW`
-
-## Category object
-
-* Request entries based on:
-    * count
-    * date range
-    * tag restrictions
-    * only in exact category (defaults to recursive otherwise)
-        * come to think of it, recursion can be handled by a LIKE query on the category path :)
-* Request next/previous entry after current range
