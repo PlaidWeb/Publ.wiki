@@ -23,6 +23,9 @@ All templates are given a category object at render time. The entry template is 
     * TODO: how do we handle headers with multiple instances? (references, legacy URL, etc.)
 * Date in various pagination formats (`year`, `month`, `day`, `week`) - useful for date-based archive pagination
 * `getPrevious(recurse,content)/getNext(recurse,content)` - next or previous entry, perhaps recursing into subcategories, perhaps retrieving the actual content. (Mostly to be used for pagination, in which case we only need the index data.)
+* Entry content
+
+Anything that isn't stored in the index should be lazy-loaded.
 
 ## Template files
 
