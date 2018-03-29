@@ -2,12 +2,9 @@
 
 The database *only* exists for indexing purposes
 
-* Category
-    * path
-    * otherwise just a placeholder for entry's foreign key
 * Entries
     * ID (integer)
-    * Category
+    * Category (path, indexed - can do exact match or `category == "path" or category LIKE "path/%"` for recursion)
     * Status (published, draft)
     * Type (entry, page)
     * Publish Date
