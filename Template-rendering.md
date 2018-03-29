@@ -25,9 +25,16 @@ All templates are given a category object at render time. The entry template is 
 
 ## Template files
 
-Within the system's template directory, a directory structure maps to the site categories. The following templates are expected for general operation:
+Template mapping occurs with the following procedure, starting from the category's directory in the templates directory:
 
-* `index.html` - provides the category's normal rendering (NOTE: the request-routing system should redirect requests for the index template back to the category URL itself)
+1. If the exact filename exists, return that
+2. Check to see if the filename exists with one of the standard template extensions (html, xml, json), returning that if one matches
+3. Go to the parent directory and repeat
+4. If nothing is found, return a 404 or whatever
+
+The following templates are expected for general operation:
+
+* `index.html` - provides the category's default rendering (NOTE: the request-routing system should redirect requests for the index template back to the category URL itself)
 * `entry.html` - provides an individual entry's normal rendering (NOTE: the request-routing system probably shouldn't allow this to be requested at the category level)
 * `meta.json` - provides metadata for the category itself (this is never rendered, it is just injected into the category's `meta` property if it exists)
 
@@ -36,6 +43,6 @@ Other templates that I'd expect to be provided (but which aren't strictly necess
 * `feed.xml` - a syndication feed in whatever format you prefer (you prefer Atom BTW)
 * `sitemap.html` - renders a site map with whatever sort of detail you feel like providing at that level
 
-Other templates can exist with .html, .xml, or .json extensions; the actual extension simply tells the request router what MIME type to return it as.
+Arbitrarily many templates can exist; the actual extension simply tells the request router what MIME type to return it as.
 
 Also, error codes will check for an associated template (e.g. `404.html`, `403.html`) and render those if present. Such templates get the category object as well as a `path` and `basename` that provide the item's full path and its basename, respectively. Since these template names will end up getting parsed as entry IDs by the request router, no special handling really needs to take place.
