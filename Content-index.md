@@ -4,6 +4,7 @@ The database *only* exists for indexing purposes; all actual entry data is retri
 
 * Entry
     * ID (integer)
+    * content file path (including extension)
     * Category (path as string - can do exact match or `category == "path" or category LIKE "path/%"` for recursion)
         * this will be inefficient for large sites; see FUTURE section
         * but then again the size of the category data is still pretty tiny compared to the rest of the content it's serving up so mayyyyybe I don't care?
