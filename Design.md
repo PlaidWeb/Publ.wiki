@@ -1,3 +1,23 @@
+## Database contents
+
+The database *only* exists for indexing purposes
+
+* Category
+    * path
+    * otherwise just a placeholder for entry's foreign key
+* Entries
+    * ID (integer)
+    * Category
+    * Status (published, draft)
+    * Type (entry, page)
+    * Publish Date
+* Images
+    * path
+    * md5
+    * mtime
+
+TODO: tags?
+
 ## Content ingestion
 
 Occurs at startup, and also uses [watchdog](https://pypi.python.org/pypi/watchdog) to monitor for changes. This will handle both HTML/markdown and image content.
