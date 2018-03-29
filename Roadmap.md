@@ -2,7 +2,7 @@ Rough order of what I plan to implement:
 
 1. Basic site functionality
 2. Some useful basic templates (blog, photos, comics)
-3. Migrate [http://beesbuzz.biz](my site) to use Publ
+3. Migrate [my site](http://beesbuzz.biz) to use Publ
 4. Write some useful tools for external content syndication and helper scripts for reblogs
 5. Support for OAuth/OpenID and ACLs
 6. Hopefully by now someone else will have written templates for dynamic loading etc but if not I’ll do that too maybe
