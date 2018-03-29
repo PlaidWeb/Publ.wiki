@@ -1,11 +1,11 @@
 The actual content files are either .md or .html files with RFC2822-style headers. The following headers are used by Publ itself:
 
-* Title
-* Slug - the URL slug to use (defaults to a normalized form of the title if not present)
+* Title - defaults to the file's basename (minus extension) if not present
+* Slug - the URL slug to use; defaults to a normalized form of the title if not present
 * ID - the item ID (if missing, the system generates one and rewrites the file with it; see [[Content index]])
 * References - if this is in reference to another URL (i.e. is a reblog or whatever); there can be multiple of these
 * Redirect-To - if this page should just immediately redirect to another URL (e.g. for content aggregation purposes)
-* Date - the publication date (defaults to file's ctime)
+* Date - the publication date (defaults to file's ctime, and rewrites the file if it was missing)
 * Status - draft, published (defaults to published)
 * Type - entry, page (defaults to entry)
 * Last-Modified - the time the page was last modified (defaults to file's mtime)
