@@ -16,8 +16,13 @@ Any other header may also be arbitrarily declared and used by the templates; for
 
 File format:
 
-    Header: ...
-    Header: ...
+* One or more header lines, declaring the headers from above
+* One or more blank lines
+* The entry's above-the-fold content
+* Optionally, a `~~~~~` followed by the entry's below-the-fold content
+
+    Title: This is an entry
+    Date: 2018/04/01 00:00:00
 
     Entry preamble/main text/whatever
 
