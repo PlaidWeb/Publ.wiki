@@ -36,3 +36,5 @@ Other templates that I'd expect to be provided (but which aren't strictly necess
 * `sitemap.html` - renders a site map with whatever sort of detail you feel like providing at that level
 
 Other templates can exist with .html, .xml, or .json extensions; the actual extension simply tells the request router what MIME type to return it as.
+
+Also, error codes will check for an associated template (e.g. `404.html`, `403.html`) and render those if present. Such templates get the category object as well as a `path` and `basename` that provide the item's full path and its basename, respectively. Since these template names will end up getting parsed as entry IDs by the request router, no special handling really needs to take place.
