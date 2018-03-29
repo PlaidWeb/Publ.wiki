@@ -1,14 +1,34 @@
 ## Category object
 
+* Pathname
+* Metadata object (provided using the `meta.json` file in the template directory)
+    * The _meta file should just be a key-value store, useful for things like category name, additional HTML to inject into the template, etc.
 * Request entries based on:
     * count
     * date range
     * tag restrictions
-    * exact category vs. recursive
+    * exact category vs. recursive vs. specific other category (defaults to this exact category?)
+    * publish-date in the past (for scheduled posts)
 * Request next/previous entry after current range
+* Request parent category
+* Request subcategories (one level or fully recursive)
+* Request specific category by name
 
 ## Entry object
 
 * All item headers (normalized to lowercase)
     * TODO: how do we handle headers with multiple instances? (references, legacy URL, etc.)
 * `getPrevious(recurse)/getNext(recurse)`
+
+## Template files
+
+Within the system's template directory, a directory structure maps to the site categories. The following templates are expected for general operation:
+
+* `index.html` - provides the category's normal rendering
+* `entry.html` - provides an individual entry's normal rendering
+* `meta.json` - provides metadata for the category itself (this is never rendered)
+
+Other templates that I'd expect to be provided (but which aren't strictly necessary unless you opt to reference them in your other templates or whatever):
+
+* `feed.xml` - a syndication feed in whatever format you prefer (you prefer Atom BTW)
+* `sitemap.html` - renders a site map with whatever sort of detail you feel like providing at that level
