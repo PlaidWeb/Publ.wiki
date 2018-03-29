@@ -11,6 +11,7 @@ All templates are given a category object at render time. The entry template is 
     * exact category vs. recursive vs. specific other category (defaults to this exact category?)
     * publish-date in the past (for scheduled posts)
     * include drafts? (defaults to no, obviously)
+    * type (default to entries, can also get pages)
 * Request next/previous entry after current range
 * Request parent category
 * Request subcategories (one level or fully recursive)
