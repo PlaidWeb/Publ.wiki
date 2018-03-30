@@ -19,6 +19,7 @@ The database *only* exists for indexing purposes; all actual entry data is retri
     * path
     * md5
     * mtime
+    * width, height
 
 ### Future
 
