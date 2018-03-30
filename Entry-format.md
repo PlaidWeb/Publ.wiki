@@ -5,7 +5,7 @@ The actual content files are either .md or .html files with RFC2822-style header
 * ID - the item ID (if missing, the system generates one and rewrites the file with it; see [[Content index]])
 * References - if this is in reference to another URL (i.e. is a reblog or whatever); there can be multiple of these
 * Redirect-To - if this page should just immediately redirect to another URL (e.g. for content aggregation purposes)
-* Date - the publication date (defaults to file's ctime, and rewrites the file if it was missing); this is in [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601)
+* Date - the publication date (defaults to file's ctime, and rewrites the file if it was missing); this should be in a format that is parseable by [python-dateutil](https://dateutil.readthedocs.io/en/stable/)
 * Status - draft, published (defaults to published)
 * Type - entry, page (defaults to entry)
 * Last-Modified - the time the page was last modified (defaults to file's mtime)
