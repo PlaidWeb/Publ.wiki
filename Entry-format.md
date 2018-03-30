@@ -21,14 +21,16 @@ File format:
 * The entry's above-the-fold content
 * Optionally, a `~~~~~` followed by the entry's below-the-fold content
 
-    Title: This is an entry
-    Date: 2018/04/01 00:00:00
+```
+Title: This is an entry
+Date: 2018/04/01 00:00:00
 
-    Entry preamble/main text/whatever
+Entry preamble/main text/whatever
 
-    ~~~~~
+~~~~~
 
-    Entry extended text (stuff after the "cut")
+Entry extended text (stuff after the "cut")
+```
 
 ### Future considerations
 
