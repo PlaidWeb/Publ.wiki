@@ -11,6 +11,7 @@ The actual content files are either .md or .html files with RFC2822-style header
 * Last-Modified - the time the page was last modified (defaults to file's mtime)
 * Tags - comma-separated list of tags (gets parsed as an array for the template); there can be multiple of these as well
 * Category - the category of the entry (defaults to file's dirname)
+* Alias - an aliased URL that should redirect to this one
 
 Any other header may also be arbitrarily declared and used by the templates; for example, a template may use an `Author` or a `Disqus-ID` or the like.
 
@@ -24,6 +25,7 @@ File format:
 ```
 Title: This is an entry
 Date: 2018/04/01 00:00:00
+Alias: /some/old/url.php
 
 Entry preamble/main text/whatever
 
