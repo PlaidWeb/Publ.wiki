@@ -3,6 +3,7 @@
 * [[URL schemata]]
 * [[Template rendering]]
 * [[Entry format]]
+* [[Image renditions]]
 
 ## Organizational
 
